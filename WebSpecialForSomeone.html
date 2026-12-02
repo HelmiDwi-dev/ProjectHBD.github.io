@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Incess Pikaah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Great+Vibes&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4acde;--burgundy:#4A0E19;--rose:#C8AEB1;--beige:#D9CFC6;--ink:#342b29}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+.slide{display:none;min-height:100vh;padding:60px 22px 65px;position:relative;align-items:center;justify-content:center;text-align:center;flex-direction:column;overflow:hidden}.slide.active{display:flex}
+.script{font-family:'Great Vibes',cursive;color:var(--burgundy);font-weight:400}.serif{font-family:'Playfair Display',serif}
+h1,h2,h3,p{max-width:760px}h1{font-size:clamp(44px,8vw,80px);margin:8px 0}h2{font-size:clamp(28px,5vw,48px);margin:8px 0}p{line-height:1.8}
+button{border:1px solid var(--burgundy);background:var(--burgundy);color:var(--cream);padding:13px 22px;border-radius:30px;font:inherit;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);opacity:.88}
+button.secondary{background:transparent;color:var(--burgundy)}.next{position:absolute;top:22px;right:22px}.footer{position:absolute;bottom:18px;font-size:12px;letter-spacing:2px;color:#82736e}
+.decor{font-size:34px;margin:12px}.photo{width:min(320px,80vw);height:320px;border:1px solid var(--beige);border-radius:18px;background:#e5ddd4;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:18px auto;color:#786a64;position:relative}.photo img{width:100%;height:100%;object-fit:cover}.photo input{position:absolute;opacity:0;width:1px}
+#quiz-container{width:100%;max-width:550px;margin:20px auto}.quiz-progress{color:#766965;font-size:13px;margin-bottom:20px}#question{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:25px}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}#answers button{min-height:55px;border-radius:18px;background:transparent;color:var(--burgundy)}#answers button.chosen{background:var(--burgundy);color:var(--cream)}
+#quiz-feedback{min-height:35px;color:var(--burgundy);margin-top:20px}#next-question{margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;width:min(850px,100%);margin:24px auto}.card{border:1px solid var(--beige);background:#fff8f0;border-radius:18px;padding:22px;cursor:pointer;min-height:160px}.card .inside{display:none}.card.open .inside{display:block}.card.open .front{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:min(850px,100%)}.gallery .photo{width:100%;height:190px;margin:0}
+textarea{width:min(600px,90vw);min-height:100px;border:1px solid var(--beige);border-radius:14px;padding:14px;background:#fff9f3;font:inherit}
+@media(max-width:480px){#answers{grid-template-columns:1fr}.photo{height:280px}}
+\n
+/* ===== SLIDE 5: TWO CITIES - MAP & AIRPLANE ===== */
+#s5{
+    padding:20px;
+    background:#080808;
+    min-height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+#s5.active{
+    display:flex;
+}
+#s5 .travel-map{
+    position:relative;
+    width:min(1000px,95vw);
+    aspect-ratio:16/9;
+    min-height:unset;
+    overflow:hidden;
+    background:#eeece4;
+    border:1px solid #d5d0c6;
+}
+/* MAP ROAD BACKGROUND */
+#s5 .map-bg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+/* NEXT BUTTON */
+#s5 .map-next{
+    position:absolute;
+    top:5%;
+    left:50%;
+    transform:translateX(-50%);
+    right:auto;
+    z-index:20;
+    padding:5px 22px;
+    font-size:14px;
+    border-radius:20px;
+    background:#4a0e19;
+}
+/* PHOTO PINS */
+#s5 .location-pin{
+    position:absolute;
+    width:110px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    z-index:10;
+}
+#s5 .left-pin{
+    left:12%;
+    top:13%;
+}
+#s5 .right-pin{
+    right:12%;
+    top:32%;
+}
+#s5 .pin-photo{
+    width:100px;
+    height:100px;
+    border:4px solid #4a0e19;
+    border-radius:50%;
+    overflow:hidden;
+    position:relative;
+    background:#d9cfc6;
+}
+#s5 .pin-photo img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+#s5 .pin-upload{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    cursor:pointer;
+}
+#s5 .pin-tail{
+    width:0;
+    height:0;
+    border-left:23px solid transparent;
+    border-right:23px solid transparent;
+    border-top:40px solid #4a0e19;
+    margin-top:-2px;
+}
+#s5 .pin-dot{
+    width:13px;
+    height:13px;
+    background:#4a0e19;
+    border-radius:50%;
+    margin-top:0;
+}
+
+/* CITY LABEL */
+#s5 .map-city{
+    position:absolute;
+    color:#4a0e19;
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(30px,5vw,48px);
+    z-index:10;
+}
+
+#s5 .city-left{
+    left:9%;
+    bottom:33%;
+}
+
+#s5 .city-right{
+    right:8%;
+    top:8%;
+}
+
+/* ROUTE */
+#s5 .map-route{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:5;
+    pointer-events:none;
+}
+
+#s5 .airplane{
+    position:absolute;
+    left:62%;
+    top:43%;
+    transform:rotate(-18deg);
+    font-size:48px;
+    color:#4a0e19;
+    z-index:10;
+}
+
+#s5 .map-heart{
+    position:absolute;
+    font-size:32px;
+    color:#4a0e19;
+    z-index:10;
+}
+
+#s5 .heart-one{
+    left:5%;
+    top:35%;
+    transform:rotate(-25deg);
+}
+
+#s5 .heart-two{
+    right:5%;
+    top:45%;
+    transform:rotate(20deg);
+}
+
+/* MESSAGE BOX */
+#s5 .map-message{
+    position:absolute;
+    bottom:4%;
+    left:7%;
+    width:86%;
+    background:#4a0e19;
+    color:#f2efe8;
+    padding:16px 22px;
+    border-radius:20px;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(9px,1.5vw,13px);
+    line-height:1.7;
+    z-index:15;
+    text-align:left;
+}
+
+#s5 .map-message p{
+    margin:0;
+    max-width:none;
+}
+
+#s5 .footer{
+    display:none;
+}
+
+@media(max-width:600px){
+    #s5{
+        padding:10px;
+    }
+
+    #s5 .location-pin{
+        width:75px;
+    }
+
+    #s5 .pin-photo{
+        width:65px;
+        height:65px;
+    }
+
+    #s5 .pin-tail{
+        border-left-width:15px;
+        border-right-width:15px;
+        border-top-width:25px;
+    }
+    #s5 .left-pin{
+        left:8%;
+    }
+    #s5 .right-pin{
+        right:8%;
+    }
+    #s5 .airplane{
+        font-size:30px;
+    }
+    #s5 .map-message{
+        padding:10px;
+        border-radius:12px;
+    }
+}
+
+@keyframes giftReveal{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* ==============================
+   GSAP ANIMATION STYLE
+============================== */
+
+/* Judul perkata */
+.word {
+    display: inline-block;
+    white-space: pre;
+    will-change: transform, opacity;
+}
+
+/* Animasi elemen */
+.slide .photo,
+.slide .card,
+.slide button,
+.slide textarea {
+    will-change: transform, opacity;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+/* Efek hover foto */
+.gallery .photo {
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.gallery .photo:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(74,14,25,.12);
+}
+/* Animasi kartu */
+.card {
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(74,14,25,.10);
+}
+/* Menghormati pengaturan reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .gallery .photo,
+    .card {
+        transition: none;
+    }
+}
+
+/* =================================
+   BIG ENVELOPE
+================================= */
+
+.envelope-trigger {
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    margin: 15px auto 25px;
+}
+
+#envelope-icon {
+    display: block;
+    font-size: clamp(110px, 18vw, 175px);
+    line-height: 1.2;
+    filter: drop-shadow(0 12px 15px rgba(74,14,25,.18));
+    transition: filter .3s;
+}
+
+.envelope-trigger:hover #envelope-icon {
+    filter: drop-shadow(0 15px 22px rgba(74,14,25,.3));
+}
+
+.envelope-hint {
+    font-size: 13px;
+    color: #4a0e19;
+    font-weight: 400;
+}
+
+/* =================================
+   PHOTO FIREWORKS
+================================= */
+
+.photo-firework-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.firework-photo {
+    position: absolute;
+    width: clamp(65px, 10vw, 115px);
+    height: clamp(80px, 12vw, 135px);
+    object-fit: cover;
+    border: 4px solid #fffaf4;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(74,14,25,.25);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.firework-sparkle {
+    position: absolute;
+    font-size: 22px;
+    color: #8b5360;
+    opacity: 0;
+}
+/* ==================================
+   FOTO UTAMA - PINK POLAROID STYLE
+================================== */
+#s3 .photo {
+    width: min(340px, 82vw);
+    height: 370px;
+    padding: 11px 11px 25px;
+    background: #fffaf5;
+    border: 1px solid #f4d4e3;
+    border-radius: 20px;
+    overflow: visible;
+    position: relative;
+    box-shadow:
+        0 12px 30px rgba(74,14,25,0.12),
+        0 0 25px rgba(255,255,255,0.5);
+    transform: rotate(-2deg);
+    transition: .4s ease;
+}
+#s3 .photo:hover {
+    transform: rotate(0deg) translateY(-7px);
+    box-shadow: 0 18px 35px rgba(74,14,25,0.18);
+}
+#s3 .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #f2dce5;
+    position: relative;
+    z-index: 1;
+}
+/* Ornamen bunga */
+#s3 .photo::before {
+    content: "✿";
+    position: absolute;
+    top: -25px;
+    right: -18px;
+    font-size: 48px;
+    color: #fff5a8;
+    text-shadow: 0 3px 8px rgba(74,14,25,.12);
+    z-index: 3;
+}
+/* Ornamen hati */
+#s3 .photo::after {
+    content: "♡";
+    position: absolute;
+    bottom: -22px;
+    left: -20px;
+    font-size: 45px;
+    color: #fffaf5;
+    text-shadow: 0 3px 8px rgba(74,14,25,.2);
+    z-index: 3;
+}
+#s3 .photo:hover img {
+    filter: brightness(1.04) saturate(1.08);
+}
+
+
+/* ==================================
+   A LITTLE LETTER - ROMANTIC STYLE
+================================== */
+#s4 .letter-card {
+    position: relative;
+    width: min(750px, 92vw);
+    margin: 20px auto;
+    padding: 40px 45px;
+    background: #fffaf5;
+    border: 2px solid #e9b9ce;
+    border-radius: 25px;
+    outline: 1px dashed #d99ab7;
+    outline-offset: -10px;
+    box-shadow: 0 12px 30px rgba(74,14,25,.10);
+    text-align: left;
+}
+#s4 .letter-card h3 {
+    text-align: center;
+    color: #8b5360;
+    font-size: 27px;
+    margin: 10px auto 25px;
+}
+#s4 .letter-decoration {
+    text-align: center;
+    color: #d58eae;
+    font-size: 25px;
+    letter-spacing: 9px;
+}
+#s4 .letter-content {
+    color: #57434a;
+    font-size: 16px;
+    line-height: 2;
+    text-align: justify;
+}
+#s4 .letter-content p {
+    margin: 15px auto;
+}
+#s4 .letter-ending {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: #8b5360;
+    margin-top: 25px;
+}
+#s4 .bottom-decoration {
+    margin-top: 15px;
+    font-size: 20px;
+}
+@media(max-width: 600px) {
+    #s4 .letter-card {
+        padding: 30px 25px;
+    }
+    #s4 .letter-content {
+        font-size: 14px;
+    }
+}
+
+/* ==================================
+   FAVORITE CARDS - CUTE PINK STYLE
+================================== */
+#s6 .card {
+    position: relative;
+    background: #fffaf5;
+    border: 1.5px solid #e9b9ce;
+    border-radius: 25px;
+    padding: 35px 25px;
+    min-height: 270px;
+    box-shadow: 0 8px 22px rgba(74,14,25,.08);
+    overflow: hidden;
+    transition: all .35s ease;
+}
+/* Garis dekoratif bagian dalam */
+#s6 .card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed #e8b5cb;
+    border-radius: 19px;
+    pointer-events: none;
+}
+/* Bunga kecil */
+#s6 .card::before {
+    content: "✿";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: #d994b2;
+    font-size: 25px;
+    opacity: .8;
+}
+#s6 .card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 15px 30px rgba(74,14,25,.14);
+    border-color: #d58eae;
+}
+#s6 .card h3 {
+    color: #8b5360;
+    font-size: 23px;
+    margin-top: 20px;
+}
+#s6 .card .front p {
+    color: #a77c8b;
+    font-size: 14px;
+}
+#s6 .card .inside {
+    position: relative;
+    z-index: 2;
+}
+#s6 .card .inside p {
+    color: #57434a;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: center;
+}
+#s6 .card.open {
+    background: #fff3f7;
+    border-color: #d58eae;
+}
+#s6 .card.open .inside p {
+    padding-top: 12px;
+}
+@media(max-width:600px) {
+    #s6 .card {
+        min-height: 220px;
+        padding: 30px 22px;
+    }
+}
+
+
+/* REAKSI JIKA JAWABAN SALAH */
+
+/* REAKSI JIKA JAWABAN SALAH - FULL SCREEN */
+
+.wrong-reaction {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(40, 10, 20, 0.75);
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.wrong-reaction img {
+    width: min(300px, 75vw);
+    height: min(300px, 75vw);
+    object-fit: contain;
+
+    background: #fff8f0;
+    border-radius: 25px;
+    padding: 10px;
+
+    animation: angryShake 0.5s ease;
+}
+
+.wrong-reaction h3 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.wrong-reaction p {
+    color: white;
+    font-size: 15px;
+}
+
+@keyframes angryShake {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-10deg); }
+    40% { transform: rotate(10deg); }
+    60% { transform: rotate(-8deg); }
+    80% { transform: rotate(8deg); }
+}
+
+
+</style>
+</head>
+<body>
+
+<!--Slide 1 (OPENING WEB)-->
+<section class="slide active" id="s1">
+    <button class="envelope-trigger"
+        id="envelope-trigger"
+        onclick="envelopeFireworks()"
+        aria-label="Buka amplop kenangan">
+    <span id="envelope-icon">💌</span>
+    <span class="envelope-hint">Klik amplop untuk membuka ♡</span>
+    </button>
+
+    <h1 class="script">Happy Birthday</h1>
+    <h2 class="serif" style="font-size:25px">Untuk seseorang yang istimewa</h2>
+    <p>sebuah hadiah kecil, dirangkai dari kata dan kenangan.</p>
+    <button onclick="go(1)">Mulai Membuka ♡</button>
+    <div class="footer">A LITTLE DIGITAL MEMORY</div>
+</section>
+
+<!--Slide 2 (QUIZIZ PART)-->
+<section class="slide" id="s2">
+    <h2 class="script" style="font-size:58px">Quiz Kecil Untukmu</h2>
+    <p class="serif">Seberapa jauh kamu mengenal cerita kita?</p>
+    <div id="quiz-container"><div class="quiz-progress" id="quiz-progress"></div>
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <div id="quiz-feedback"></div>
+      <div id="wrong-reaction" class="wrong-reaction">
+      <img src="ngambek helmi.png" alt="Ekspresi Helmi Kesal">
+      <h3 id="angry-text">
+        YAHH, MASA ITU AJA SALAH?! 😭
+      </h3>
+      <p>
+        Coba pikirkan lagi dong, jangan asal pilih! 
+      </p>
+    </div>
+    <button id="next-question" onclick="nextQuestion()">Next</button></div>
+    <div class="footer">02 · A LITTLE QUIZ</div>
+</section>
+
+<!--Slide 3 (UCAPAN 1)-->
+<section class="slide" id="s3">
+    <h1 class="script">Happy Birthday, My Favorite Person</h1>
+    <div class="photo">
+    <img id="main-photo" src="anak kecik.jpg" alt="Foto spesial">
+    <input type="file" accept="image/*" onchange="uploadPhoto(event,'main-photo','main-photo-placeholder')">
+    </div>
+    <p>----Selamat 19 Tahun INCESS PIKAAHKUU---- </p>
+    <br>
+    <p>Bismillahirahmanirahim di umur yang ke 19 ini, bisa selalu membawakan keberkahan dan kebahagiaan bagi sayang.</p>
+    <button onclick="go(3)">Lanjut ♡</button>
+    <div class="footer">03 · YOUR DAY</div>
+</section>
+
+<!--Slide 4 (UCAPAN 2)-->
+<section class="slide" id="s4">
+    <h2 class="script" style="font-size:60px">A Little Letter</h2>
+    <p class="serif">Untukmu, di hari bertambahnya usia...</p>
+<div class="letter-card">
+    <div class="letter-decoration">♡ ✿ ♡</div>
+    <h3 class="serif">To My Favorite Person</h3>
+    <div class="letter-content">
+        <p>
+            Selamat ulang tahun yaak embull, SEMANGAT terus yaa untuk mencapai semua impian sayang dan jangan lupa untuk istirahat jika semuanya melelahkan.
+            INGAT SAYANG ada banyak orang yang sayang kepada kita, jadi tolong sayang jangan selalu berpikir bahwa sayang hanya sendiri. 
+            SAYA AKAN SELALU SUPPORT SAYANG LEWAT DOA AGAR SEMUA YANG SAYANG LAKUKAN DILANCARKAN DAN DIPERMUDAH.
+        </p>
+        <p>
+            Bismillahirahmanirahim INCESS PIKAAH selalu diberi kesehatan, kesembuhan,
+            kelancaran atas semua aktivitas sayang, dilancarkan rezekinya dan kebahagiaan 
+            selalu menyertai sayang.
+        </p>
+    </div>
+    <div class="letter-ending">
+        With love, ♡
+    </div>
+    <div class="letter-decoration bottom-decoration">
+        ✿ ♡ ✿
+    </div>
+</div>
+    <p>Semoga hari-harimu selalu dipenuhi hal-hal baik, semoga langkahmu dimudahkan, dan semoga kamu selalu punya alasan untuk tersenyum.</p>
+    <button onclick="go(4)">Lanjut ♡</button>
+    <div class="footer">04 · A LETTER</div>
+</section>
+
+<!--Slide 5 (LDR)-->
+<section class="slide" id="s5">
+
+    <div class="travel-map">
+
+        <!-- MAP BACKGROUND -->
+        <svg class="map-bg" viewBox="0 0 1000 562"
+             preserveAspectRatio="none">
+
+            <rect width="1000" height="562" fill="#eeece4"/>
+
+            <!-- MAP ROADS -->
+            <g fill="none" stroke="#d4d0c7" stroke-width="2">
+
+                <path d="M-20 80 L180 0 L250 160 L80 300 L-20 250"/>
+                <path d="M100 0 L200 200 L350 100 L500 0"/>
+                <path d="M0 400 L180 260 L350 400 L500 250"/>
+                <path d="M300 0 L400 150 L350 300 L550 450"/>
+                <path d="M500 0 L650 150 L550 300 L750 450"/>
+                <path d="M700 0 L800 200 L650 350 L1000 500"/>
+                <path d="M900 0 L750 250 L1000 300"/>
+                <path d="M0 150 L300 200 L500 150 L700 250 L1000 150"/>
+                <path d="M0 500 L250 350 L500 500 L750 350 L1000 450"/>
+                <path d="M150 0 L0 350"/>
+                <path d="M450 0 L600 562"/>
+                <path d="M850 0 L650 562"/>
+                <path d="M0 280 L1000 280"/>
+                <path d="M200 0 L200 562"/>
+                <path d="M350 0 L350 562"/>
+                <path d="M550 0 L550 562"/>
+                <path d="M750 0 L750 562"/>
+
+            </g>
+
+            <!-- SMALL STREET DETAILS -->
+            <g fill="none" stroke="#dcd8cf" stroke-width="1">
+
+                <path d="M30 30 L120 90 L60 160 L150 220"/>
+                <path d="M240 40 L300 80 L270 150 L340 190"/>
+                <path d="M400 50 L460 110 L420 170 L480 230"/>
+                <path d="M600 40 L680 100 L620 180 L700 220"/>
+                <path d="M800 40 L900 100 L850 180 L950 220"/>
+                <path d="M100 400 L200 450 L150 520"/>
+                <path d="M300 350 L400 420 L350 500"/>
+                <path d="M600 350 L700 420 L650 520"/>
+                <path d="M800 350 L900 420 L850 520"/>
+
+            </g>
+
+            <!-- MAIN ROADS -->
+            <g fill="none" stroke="#c9c5bc" stroke-width="9">
+
+                <path d="M-50 220 Q250 150 400 220 T1050 120"/>
+                <path d="M100 600 Q250 350 450 200 T950 -50"/>
+                <path d="M-50 100 Q250 400 500 300 T1050 500"/>
+
+            </g>
+
+            <!-- MAIN ROAD INNER LINE -->
+            <g fill="none" stroke="#e9e6de" stroke-width="4">
+
+                <path d="M-50 220 Q250 150 400 220 T1050 120"/>
+                <path d="M100 600 Q250 350 450 200 T950 -50"/>
+                <path d="M-50 100 Q250 400 500 300 T1050 500"/>
+
+            </g>
+
+        </svg>
+
+        <!-- NEXT -->
+        <button class="map-next" onclick="go(5)">Next</button>
+
+        <!-- ROUTE -->
+        <svg class="map-route" viewBox="0 0 1000 562"
+             preserveAspectRatio="none">
+
+            <path d="M170 170
+                     C230 220 280 300 370 280
+                     S470 180 400 130
+                     S330 220 430 260
+                     S560 230 620 270
+                     S760 350 820 250"
+                  fill="none"
+                  stroke="#160d0d"
+                  stroke-width="5"
+                  stroke-dasharray="2 11"
+                  stroke-linecap="round"/>
+
+        </svg>
+
+        <!-- LEFT PHOTO PIN -->
+        <div class="location-pin left-pin">
+
+            <div class="pin-photo">
+                <img id="city-photo-1"
+                     src="helmi kecik.jpeg"
+                     alt="Foto Moncongloe">
+
+                <input class="pin-upload"
+                       type="file"
+                       accept="image/*"
+                       onchange="changeMapPhoto(event,'city-photo-1')">
+            </div>
+
+            <div class="pin-tail"></div>
+            <div class="pin-dot"></div>
+
+        </div>
+
+        <!-- RIGHT PHOTO PIN -->
+        <div class="location-pin right-pin">
+
+            <div class="pin-photo">
+                <img id="city-photo-2"
+                     src="anak kecik.jpg"
+                     alt="Foto Lajoa">
+
+                <input class="pin-upload"
+                       type="file"
+                       accept="image/*"
+                       onchange="changeMapPhoto(event,'city-photo-2')">
+            </div>
+
+            <div class="pin-tail"></div>
+            <div class="pin-dot"></div>
+
+        </div>
+
+        <!-- CITY -->
+        <div class="map-city city-left">Moncongloe</div>
+        <div class="map-city city-right">Lajoa</div>
+
+        <!-- HEARTS -->
+        <div class="map-heart heart-one">♥</div>
+        <div class="map-heart heart-two">♥</div>
+
+        <!-- AIRPLANE -->
+        <div class="airplane">✈</div>
+
+        <!-- MESSAGE -->
+        <div class="map-message">
+            <p>
+                Meskipun jarak dan perbedaan zona waktu sering kali
+                membuat kita melalui cerita yang berbeda, kita tetap
+                punya banyak hal untuk dirayakan. Semoga setiap
+                perjalanan, setiap cerita, dan setiap harapan membawa
+                kita pada hal-hal baik. Terima kasih sudah menjadi
+                bagian dari cerita yang begitu berarti.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!--Slide 6 (SIFAT SESUAI KARTU)-->
+<section class="slide" id="s6">
+    <h2 class="script" style="font-size:60px">My Favorit fell by Rifkah</h2>
+    <p>Klik setiap kartu untuk membukanya.</p>
+    <div class="cards">
+        <div class="card" onclick="this.classList.toggle('open')">
+        <div class="front">
+             <h3 class="serif">Penyayang ♡</h3>
+                <p>Klik untuk membuka</p></div>
+        <div class="inside">
+                <p>Selain orang tuaku, ada sosok wanita yang selalu memberikan kasih sayangnya yang tulus, baik dari hal-hal kecil hingga yang terbesar,terima kasih 
+                    sayang telah memberikan kasih sayang yang begitu berarti.
+                     Saya harap sampai kapanpun itu sayang tetap mempertahankan dan meningkatkan sifat penyayangnya, terutama ke keluarga dan dua adek keciknya.</p>
+    </div></div><div class="card" onclick="this.classList.toggle('open')">
+        <div class="front">
+            <h3 class="serif">Perhatian ✿</h3>
+            <p>Klik untuk membuka</p>
+        </div><div class="inside">
+            <p>Hal-hal kecil yang selalu sayang ingatkan dan perhatikan kepada saya adalah bentuk hadiah terbesar dan berarti kepada saya. 
+                Setiap kata ingat makan,sholat dan hati-hati selalu akan saya ingat dan laksanakan kedepannya. 
+                Sayang juga jangan lupa dengan diri sayang yaak, hal wajib sayang lakukan selalu memperhatikan dan menyayangi diri sayang. </p>
+        </div></div><div class="card" onclick="this.classList.toggle('open')"><div class="front">
+            <h3 class="serif"> Always Support   ♡</h3>
+            <p>Klik untuk membuka</p>
+    </div><div class="inside">
+            <p>Setiap kata SEMANGAT SAYANGKUU, merupakan dorongan saya untuk menjalani hari-hari dan bisa bangkit dari kegagalan sementara. Entah kedepannya tantangan apa lagi yang akan datang, intinya saya mau kita berdua saling mengingatkan dan saling mendukung untuk hal yang lebih baik kedepannya. </p>
+    </div></div></div><button onclick="go(6)">Lanjut ♡</button><div class="footer">06 · LITTLE THINGS</div>
+</section>
+
+<!--Slide 7 (HADIAH BUNGA)-->
+<section class="slide" id="s7">
+    <h2 class="script" style="font-size:60px">Little Gift For Incess Pikaah</h2>
+    <p>Hadiah kecil telah disiapkan untukmu...</p>
+    <!-- BUTTON OPEN GIFT -->
+    <button onclick="revealBirthdayGift()" id="gift-button">
+        Buka hadiah kecil ♡
+    </button>
+
+    <!-- FLOWERS AND CAKE (HIDDEN AT FIRST) -->
+    <div id="birthday-gift"
+         style="display:none;margin:30px 0;">
+        <div style="display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;">
+
+            <!-- FLOWER -->
+            <div style="text-align:center;">
+                <div style="font-size:100px;">💐</div>
+                <p class="serif">Bunga untukmu ♡</p>
+            </div>
+
+            <!-- CAKE -->
+            <div style="text-align:center;">
+                <div style="font-size:100px;">🎂</div>
+                <p class="serif">Kue ulang tahun ♡</p>
+            </div>
+        </div>
+    </div>
+    
+    <p>
+        Semoga bunga-bunga kecil ini mewakili doa baik yang selalu mengalir untukmu.
+    </p>
+    <h2 class="serif">Selamat ulang tahun!</h2>
+    
+<!-- BIRTHDAY MESSAGE BORDER -->
+   <div style="
+        width:min(850px,90%);
+        margin:25px auto;
+        padding:28px 35px;
+        border:1.5px solid #8b5360;
+        border-radius:20px;
+        background:rgba(255,255,255,0.18);
+        position:relative;
+        box-shadow:0 4px 15px rgba(74,14,25,0.06);
+">
+    <div style="
+        color:#4a0e19;
+        font-size:22px;
+        margin-bottom:12px;
+    ">♡</div>
+    <p style="
+        margin:0;
+        line-height:2;
+        font-family:'DM Sans',sans-serif;
+        font-size:17px;
+        text-align:center;
+    ">
+        Sampaikan kepada diri sayang bahwa terima kasih telah kuat
+        dan semangat hingga sampai saat ini dan menjadi the best
+        version yourself. Semoga di umur 19 ini, umur sayang berkah,
+        mendapat banyak kebahagiaan terutamanya impiannya lolos SNBT
+        atau kuliah tercapai + lolos beasiswa juga, dilancarkan juga
+        rezekinya selalu, dan bisa memperbaiki atau mengevaluasi
+        hal yang masih kurang di umur sebelumnya.
+    </p>
+
+    <div style="
+        color:#4a0e19;
+        font-size:22px;
+        margin-top:12px;
+    ">♡</div>
+    </div>
+
+    <button onclick="go(7)">Lihat kenangan ♡</button>
+    <div class="footer">07 · A WISH</div>
+</section>
+
+
+<!--Slide 8 (KENANGAN)-->
+
+<!-- SLIDE 8: OUR LITTLE MEMORIES -->
+<section class="slide" id="s8" style="overflow-y:auto;justify-content:flex-start;padding:60px 20px;">
+
+    <h2 class="script" style="font-size:60px;margin-top:20px;">
+        Our Little Memories
+    </h2>
+
+    <p>15 foto kecil, dengan cerita yang besar.</p>
+
+
+    <!-- GALLERY -->
+    <div id="memory-gallery"
+         style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;width:min(1000px,100%);margin:20px auto;">
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="pertama.jpg" alt="Kenangan 1" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;  border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="kedua.jpg" alt="Kenangan 2" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px;box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="ketiga.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="empat.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="sma era.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px;box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="porseni era.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="culture era.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="lima.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+         border-radius: 12px;box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="enam.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;  border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="tujuh.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px;box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="delapan.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;  border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="sembilan.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="sepuluh.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="sebelas.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;   border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="duabelas.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="photo" style="width:100%;height:250px;margin:0;  border: 4px solid #fffaf4;
+        border-radius: 12px; box-shadow: 0 8px 25px rgba(74,14,25,.25);">
+            <img src="angkatan era.jpg" alt="Kenangan 3" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+    </div>
+    <p class="serif">
+        Beberapa momen kecil yang semoga selalu punya tempat baik dalam ingatan.
+    </p>
+
+    <button onclick="go(0)">Ulangi dari awal ♡</button>
+
+    <div class="footer" style="position:relative;margin-top:40px;">
+        08 · MEMORIES
+    </div>
+
+</section>
+
+<!-- LENIS SMOOTH SCROLL -->
+<link rel="stylesheet"
+href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+<!-- SCROLL TRIGGER -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+
+<!-- LENIS -->
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+// ============================================================
+// EDIT PERTANYAAN QUIZ DI BAGIAN INI:
+// correct: 0 = pilihan pertama, 1 = kedua, 2 = ketiga, 3 = keempat
+// ============================================================
+const quizData = [
+ {question:"Kapan kita memulai cerita ini?",answers:["8 Juli","11 November","8 Juni","11 Oktober"],correct:0},
+ {question:"Kapan hari ulang tahunku sebenarnya?",answers:["4 Mei","8 Juli","4 Agustus","8 Agustus"],correct:2},
+ {question:"Apa chat pertama saya?",answers:["woi","P","haloo","Assalamualaikum"],correct:1},
+ {question:"Apa yang paling sering kita bicarakan?",answers:["Film","Makanan","Cerita sehari-hari","Game"],correct:2},
+ {question:"Kapan terakhir kali aku kentut ki sayang?",answers:["Pulang antar sayang dari btp","Pulang Soppeng sama","di depan tempat ps singgah gantian boncengan","kemarin"],correct:0},
+ {question:"Apa yang ingin kita lakukan suatu hari nanti?",answers:["Jalan-jalan bersama","Tidur","Belanja","Menonton"],correct:0}
+];
+let currentQuestion=0,quizScore=0,answered=false;
+function showQuestion(){answered=false;const q=quizData[currentQuestion];
+    document.getElementById("quiz-progress").textContent=`Pertanyaan ${currentQuestion+1} dari ${quizData.length}`;
+    document.getElementById("question").textContent=q.question;const box=document.getElementById("answers");box.innerHTML="";
+    document.getElementById("quiz-feedback").textContent="";q.answers.forEach((a,i)=>{const b=document.createElement("button");
+    b.textContent=a;b.onclick=()=>checkAnswer(i,b);box.appendChild(b)});document.getElementById("next-question").
+    textContent=currentQuestion===quizData.length-1?"Selesaikan Quiz":"Next";}
+
+// ANIMASI PEMBUKAAN WEBSITE
+window.addEventListener("load", () => {
+
+    const firstSlide = document.getElementById("s1");
+
+    animateSlide(firstSlide);
+
+    ScrollTrigger.refresh();
+
+});
+
+function checkAnswer(i,b) {
+    if(answered) return;
+
+    const q = quizData[currentQuestion];
+
+    const reaction = document.getElementById("wrong-reaction");
+    const angryText = document.getElementById("angry-text");
+
+    if(i === q.correct) {
+
+        answered = true;
+        quizScore++;
+
+        document.querySelectorAll("#answers button")
+            .forEach(x => x.disabled = true);
+
+        b.classList.add("chosen");
+
+        reaction.style.display = "none";
+
+        document.getElementById("quiz-feedback").textContent =
+            "YAYYY! BENAR SAYANGG! ♡";    
+} else {
+
+    // Tampilkan foto Helmi yang kesal
+    angryText.textContent = "YAHH, MASA ITU AJA SALAH?! 😭";
+    reaction.style.display = "flex";
+    gsap.fromTo(reaction,
+        {
+            opacity: 0,
+            scale: 0.8
+        },
+        {
+            opacity: 1,
+            scale: 1,
+            duration: 0.4,
+            ease: "back.out(1.7)"
+        }
+    );
+
+    document.getElementById("quiz-feedback").textContent =
+        "HEMMM, COBA LAGI! 😤";
+
+    b.disabled = true;
+
+    // Hilangkan foto otomatis setelah 4 detik
+    setTimeout(() => {
+        gsap.to(reaction, {
+            opacity: 0,
+            duration: 0.4,
+            onComplete: () => {
+                reaction.style.display = "none";
+            }
+        });
+    }, 4000);
+}
+}
+
+function nextQuestion(){
+    if(!answered){
+        document.getElementById("quiz-feedback").textContent =
+            "Kamu harus menjawab dengan benar sebelum lanjut ya ♡";
+        return;
+    }
+    if(currentQuestion < quizData.length - 1){
+        currentQuestion++;
+        showQuestion();
+    } else {
+        finishQuiz();
+   }
+}
+
+function finishQuiz(){document.getElementById("quiz-container").innerHTML=`<h2 class="script" style="font-size:50px">Quiz Selesai!</h2><p class="serif">Kamu berhasil menjawab ${quizScore} dari ${quizData.length} pertanyaan.</p><p>Yang paling penting bukan seberapa banyak yang diingat, melainkan cerita baik yang terus kita buat.</p><button onclick="go(2)">Buka Hadiahmu ♡</button>`;}
+// ========================================
+// SLIDE TRANSITION GSAP
+// ========================================
+
+function go(n) {
+    const nextSlide = document.getElementById("s" + (n + 1));
+    const currentSlide = document.querySelector(".slide.active");
+    if (!nextSlide || currentSlide === nextSlide) return;
+    // Hentikan animasi lama
+    gsap.killTweensOf(currentSlide);
+    // Animasi keluar
+    if (currentSlide) {
+        gsap.to(currentSlide, {
+            opacity: 0,
+            y: -20,
+            duration: 0.35,
+            ease: "power2.in",
+            onComplete: () => {
+                currentSlide.classList.remove("active");
+                gsap.set(currentSlide, {
+                    clearProps: "all"
+                });
+            }
+        });
+    }
+    // Tampilkan slide baru
+    nextSlide.classList.add("active");
+    gsap.set(nextSlide, {
+        opacity: 0,
+        y: 25
+    });
+    gsap.to(nextSlide, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power3.out",
+        onComplete: () => {
+            // Animasi judul dan elemen
+            animateSlide(nextSlide);
+            // ScrollTrigger untuk galeri
+            if (nextSlide.id === "s8") {
+                animateGallery();
+                setTimeout(() => {
+                    ScrollTrigger.refresh();
+                }, 300);
+            }
+            // Animasi pesawat
+            if (nextSlide.id === "s5") {
+                animateAirplane();
+            }
+
+        }
+    });
+    // Kembali ke bagian atas
+    lenis.scrollTo(0, {
+        immediate: true
+    });
+
+}
+function uploadPhoto(event,imgId,placeholderId){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{const img=document.getElementById(imgId);img.src=e.target.result;img.style.display="block";document.getElementById(placeholderId).style.display="none";};reader.readAsDataURL(file);}
+showQuestion();
+
+
+function addMemoryPhotos(event){
+    const files = Array.from(event.target.files);
+    const gallery = document.getElementById("memory-gallery");
+
+    files.forEach(file => {
+        if(!file.type.startsWith("image/")) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+            const box = document.createElement("div");
+
+            box.style.width = "100%";
+            box.style.height = "250px";
+            box.style.margin = "0";
+            box.style.borderRadius = "18px";
+            box.style.overflow = "hidden";
+            box.style.border = "1px solid #d9cfc6";
+
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.alt = "Kenangan";
+            img.style.width = "100%";
+            img.style.height = "100%";
+            img.style.objectFit = "cover";
+
+            box.appendChild(img);
+            gallery.appendChild(box);
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    event.target.value = "";
+}
+
+<!-- Bunga dan Kue Ultah-->
+function revealBirthdayGift() {
+    const gift = document.getElementById("birthday-gift");
+    const button = document.getElementById("gift-button");
+    gift.style.display = "block";
+    button.style.display = "none";
+    const items = gift.querySelectorAll("div > div");
+    gsap.fromTo(items,
+        {
+            opacity: 0,
+            y: 60,
+            scale: 0.6,
+            rotation: -10
+        },
+        {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            duration: 1,
+            stagger: 0.3,
+            ease: "back.out(1.7)"
+        }
+    );
+}
+
+// ========================================
+// ENVELOPE PHOTO FIREWORKS
+// ========================================
+
+let envelopeOpened = false;
+
+function envelopeFireworks() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+    const envelope = document.getElementById("envelope-icon");
+    const button = document.getElementById("envelope-trigger");
+    // Efek amplop membesar
+    gsap.timeline()
+        .to(envelope, {
+            scale: 1.35,
+            rotation: -12,
+            duration: 0.25,
+            ease: "back.out(2)"
+        })
+        .to(envelope, {
+            scale: 0.85,
+            rotation: 12,
+            duration: 0.2
+        })
+        .to(envelope, {
+            scale: 1,
+            rotation: 0,
+            duration: 0.3,
+            ease: "elastic.out(1, 0.4)"
+        });
+    // Sembunyikan petunjuk
+    gsap.to(button.querySelector(".envelope-hint"), {
+        opacity: 0,
+        duration: 0.3
+    });
+    // Foto kenangan yang digunakan
+    const photos = [
+        "pertama.jpg",
+        "kedua.jpg",
+        "ketiga.jpg",
+        "empat.jpg",
+        "sma era.jpg",
+        "porseni era.jpg",
+        "culture era.jpg",
+        "lima.jpg",
+        "enam.jpg",
+        "tujuh.jpg",
+        "delapan.jpg",
+        "sembilan.jpg",
+        "sepuluh.jpg",
+        "sebelas.jpg",
+        "duabelas.jpg",
+        "angkatan era.jpg"
+    ];
+    // Titik awal ledakan: posisi amplop
+    const rect = button.getBoundingClientRect();
+    const startX = rect.left + rect.width / 2;
+    const startY = rect.top + rect.height / 2;
+    // Buat lapisan kembang api
+    const layer = document.createElement("div");
+    layer.className = "photo-firework-layer";
+    document.body.appendChild(layer);
+    // Ledakan 32 foto
+    for (let i = 0; i < 32; i++) {
+        const img = document.createElement("img");
+        img.src = photos[i % photos.length];
+        img.className = "firework-photo";
+        layer.appendChild(img);
+        // Posisi awal foto
+        gsap.set(img, {
+            left: startX,
+            top: startY,
+            xPercent: -50,
+            yPercent: -50,
+            scale: 0,
+            rotation: 0
+        });
+        // Arah ledakan
+        const angle = (Math.PI * 2 * i / 32)
+                    + gsap.utils.random(-0.2, 0.2);
+        const distance = gsap.utils.random(150, 430);
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+        // Animasi foto berhamburan
+        gsap.to(img, {
+            x: x,
+            y: y,
+            rotation: gsap.utils.random(-180, 180),
+            scale: gsap.utils.random(0.65, 1.15),
+            opacity: 1,
+            duration: gsap.utils.random(1.1, 1.8),
+            delay: gsap.utils.random(0, 0.35),
+            ease: "power3.out",
+            onComplete: () => {
+                gsap.to(img, {
+                    opacity: 0,
+                    scale: 0.4,
+                    duration: 0.6,
+                    delay: 0.5,
+                    onComplete: () => img.remove()
+                });
+            }
+        });
+    }
+    // Tambahkan efek kilauan hati dan bintang
+    const sparkles = ["♡", "✦", "✧", "♥", "✨"];
+    for (let i = 0; i < 30; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.className = "firework-sparkle";
+        sparkle.textContent =
+            sparkles[Math.floor(Math.random() * sparkles.length)];
+        layer.appendChild(sparkle);
+        gsap.set(sparkle, {
+            left: startX,
+            top: startY
+        });
+        gsap.to(sparkle, {
+            x: gsap.utils.random(-400, 400),
+            y: gsap.utils.random(-350, 350),
+            opacity: 1,
+            scale: gsap.utils.random(1, 2),
+            duration: 1.5,
+            delay: gsap.utils.random(0, 0.4),
+            ease: "power2.out",
+            onComplete: () => sparkle.remove()
+        });
+    }
+    // Bersihkan lapisan setelah animasi selesai
+    gsap.delayedCall(3.5, () => {
+        layer.remove();
+    });
+
+}
+
+
+</script>
+</body></html>
