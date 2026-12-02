@@ -1,0 +1,1 @@
+Buka index.html dengan browser atau VS Code + Live Server. Pertanyaan quiz edit di script, pada bagian const quizData. Isi foto melalui pilihan file pada halaman web. Teks pesan dan kota bisa diketik langsung di browser (untuk permanen, edit HTML).
